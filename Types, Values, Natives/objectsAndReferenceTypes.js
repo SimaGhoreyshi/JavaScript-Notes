@@ -2,14 +2,14 @@
 
 // --- Objects and Reference Types ---
 let objA = { value: 10 };
-let objB = objA; // reference assignment
+let objB = objA;         // reference assignment
 objB.value = 20;
 console.log(objA.value); // 20 (same reference)
 
 let primA = 10;
-let primB = primA; // value assignment
+let primB = primA;       // value assignment
 primB = 20;
-console.log(primA); // 10 (independent copy)
+console.log(primA);      // 10 (independent copy)
 
 
 // --- Functions as Objects ---
