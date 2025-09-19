@@ -1,7 +1,17 @@
 # JavaScript : Types, Natives and Values
 
+### Table of Contents  
+- [Types](#types)
+- [Primitive Types vs. Reference Types](#primitive-types-vs-reference-types)
+- [typeof](#typeof)
+- [Natives](#natives)
+- [Boxing](#boxing)
+- [Unboxing](#unboxing)
+- [Number](#number)
+- [Array](#array)
+- [String](#string)
 
-### Types
+## Types
 JavaScript is a dynamically typed language, meaning that types are associated with values, not variables.  
 These types are sub-classified into two groups:  
 
@@ -17,7 +27,7 @@ These types are sub-classified into two groups:
 
 ---
 
-### Primitive Types vs. Reference Types
+## Primitive Types vs. Reference Types
 Built-in types are categorized into two categories:  
 
 ### Primitive vs Reference Types
@@ -38,7 +48,7 @@ Built-in types are categorized into two categories:
 
 ---
 
-### typeof
+## typeof
 `typeof` operator checks the type of a value, not the variable.  
 It returns a string for each of built-in types:  
 
@@ -64,13 +74,21 @@ typeof foo; // "undefined"
 
 ---
 
-### Natives
+## Natives
 Natives are built-in constructors and functions provided by the language specification, offering core functionality for creating and manipulating values.  
-Some important and commonly used natives in JavaScript are:  
+- Some important and commonly used natives in JavaScript are:  
 
-• String()   • Boolean()   • Number()   • Object()  
-• Array()    • RegExp()    • Function() • Error()  
-• Date()     • Symbol()  
+   - String() 
+   - Boolean()
+   - Number()
+   - Object()  
+   - Array() 
+   - RegExp() 
+   - Function() 
+   - Error()  
+   - Date()  
+   - Symbol()  
+
 
 - Calling with `new` creates an object wrapper:  
 ```js
@@ -89,7 +107,7 @@ const now = new Date();
 
 ---
 
-### Boxing
+## Boxing
 Primitive values don’t actually have properties or functions, so to access properties and functions related to their type, the JavaScript engine implicitly **boxes** (or wraps) them in their corresponding object form.  
 That’s how we can use `"foo".length`.  
 
@@ -107,7 +125,7 @@ if (!condition) {
 
 ---
 
-### Unboxing
+## Unboxing
 To access the primitive value stored inside its corresponding object form, we can use `.valueOf()` method. Unboxing can also happen implicitly.
 
 ```js
@@ -128,7 +146,7 @@ typeof unboxedNum; // "number"
 
 ---
 
-### Number
+## Number
 JavaScript numbers are implemented based on 64-bit binary format of IEEE754 standard, and number type includes all integer and fractional numbers in range of ±2−1074 to 2+1024.  
 
 By default numbers are considered to be decimal (base-10), but JavaScript also supports binary (base-2), octal (base-8), and hexadecimal (base-16) numbers.
@@ -151,7 +169,7 @@ verySmall; // 5e-21
 
 ---
 
-### Array
+## Array
 - Each array slot can contain any type of value.  
 - There’s no need for pre-sizing the array.  
 - Arrays are naturally numerically indexed, but since they are sub-type of object, they can also have string keys just like normal objects (not recommended), and these kind of slots are not counted in the length of the array, unless the key can be coerced to a valid non-negative integer < 2³²−1 and in that case it will be considered as a normal numerical index.  
@@ -185,7 +203,7 @@ undefinedValues.map((value, index) => index); // [0,1,2]
 
 ---
 
-### String
+## String
 In JavaScript, strings are not arrays of characters, even though they have some similar built-in functions and properties that arrays have, such as `length`, `indexOf()`, `concat()`, and the characters can be accessed by their index.  
 But strings are immutable and can not be manipulated in-place.
 
